@@ -17,7 +17,7 @@ const link_groups = [
   },
   {
     title: "Explore",
-    links: [{ label: "Recently published", href: "/recent" }],
+    links: [{ label: "Recently Published", href: "/recent" }],
   },
   {
     title: "Contribute",
@@ -37,11 +37,11 @@ const link_groups = [
     title: "Open Source",
     links: [
       {
-        label: "Github Code",
+        label: "GitHub Code",
         href: "https://github.com/rgerum/unofficial-duolingo-stories",
       },
       {
-        label: "Github Content",
+        label: "GitHub Content",
         href: "https://github.com/rgerum/unofficial-duolingo-stories-content",
       },
     ],
@@ -85,12 +85,21 @@ export default async function FooterLinks({}) {
               <div className="mb-2.5 text-[calc(11/16*1rem)] font-bold uppercase tracking-[0.14em]">
                 {group.title}
               </div>
-              <ul>
-                {group.links.map((link) => (
-                  <li key={link.label}>
-                    <Link href={link.href}>{link.label}</Link>
-                  </li>
-                ))}
+              <ul aria-label={group.title}>
+                {group.links.map((link) => {
+                  const external = link.href.startsWith("http");
+                  return (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
